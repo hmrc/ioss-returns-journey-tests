@@ -108,6 +108,12 @@ object Intermediary extends BasePage {
             "NETP Return NINO"
           )
         )
+      case "Individual Name"             =>
+        Assert.assertTrue(
+          caption.contains(
+            "first middle last"
+          )
+        )
       case "oldest registration client"  =>
         Assert.assertTrue(
           caption.contains(

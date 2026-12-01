@@ -496,7 +496,7 @@ class IntermediarySpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001001001/past-returns")
 
       And("the correct submitted returns caption is displayed")
-      intermediary.checkSubmittedReturnsCaption("UK with NINO")
+      intermediary.checkSubmittedReturnsCaption("Individual Name")
 
       And("the user clicks the Show all sections accordion")
       pastReturn.showAllAccordion()
@@ -508,7 +508,7 @@ class IntermediarySpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001001001/past-returns/2024-M12")
 
       And("the correct submitted returns caption is displayed")
-      intermediary.checkSubmittedReturnsCaption("UK with NINO")
+      intermediary.checkSubmittedReturnsCaption("Individual Name")
 
       And("the return for December 2024 is displayed to the user")
       pastReturn.returnForMonth("December 2024")
