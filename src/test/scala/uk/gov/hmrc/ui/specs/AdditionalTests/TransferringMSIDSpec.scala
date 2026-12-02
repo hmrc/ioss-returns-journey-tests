@@ -23,7 +23,6 @@ class TransferringMSIDSpec extends BaseSpec {
 
   private val dashboard        = Dashboard
   private val auth             = Auth
-  private val fileUpload       = FileUpload
   private val transferringMsid = TransferringMSID
   private val exclusion        = Exclusion
   private val pastReturn       = PastReturn

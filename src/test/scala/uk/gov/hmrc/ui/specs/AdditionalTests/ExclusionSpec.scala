@@ -21,10 +21,9 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 
 class ExclusionSpec extends BaseSpec {
 
-  private val dashboard  = Dashboard
-  private val auth       = Auth
-  private val fileUpload = FileUpload
-  private val exclusion  = Exclusion
+  private val dashboard = Dashboard
+  private val auth      = Auth
+  private val exclusion = Exclusion
 
   Feature("Exclusions journeys") {
 
@@ -89,7 +88,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9009999995/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9009999995/$lastYear-M12/start-return")
     }
 
     Scenario(
@@ -111,7 +110,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9029999994/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9029999994/$lastYear-M1/start-return")
     }
 
     Scenario("A user who has left the service and has no outstanding actions") {
@@ -148,7 +147,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9049999994/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9049999994/$lastYear-M12/start-return")
     }
 
     Scenario("A user who has been removed from the service and has no outstanding returns") {
@@ -183,7 +182,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9069999994/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9069999994/$lastYear-M12/start-return")
     }
 
     Scenario("A user who has been quarantined and has no outstanding returns") {
@@ -212,7 +211,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9049999994/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9049999994/$lastYear-M12/start-return")
 
       And("the user is presented with the header for their final return")
       exclusion.finalReturnHeading(display = true, "trader")
@@ -251,7 +250,7 @@ class ExclusionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user is on the start page for their return")
-      dashboard.checkJourneyUrl("IM9009999995/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9009999995/$lastYear-M12/start-return")
 
       And("the user is presented with the regular heading for starting a return")
       exclusion.finalReturnHeading(display = false, "trader")
