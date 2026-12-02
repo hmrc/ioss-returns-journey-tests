@@ -43,7 +43,7 @@ class CorrectionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9008888888/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9008888888/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -538,7 +538,7 @@ class CorrectionSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9008888888/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9008888888/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")

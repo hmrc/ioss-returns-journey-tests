@@ -27,7 +27,7 @@ class PastReturnSpec extends BaseSpec {
 
   Feature("Past Returns journeys") {
 
-    Scenario("A user can view previously submitted returns for October and November 2023") {
+    Scenario("A user can view previously submitted returns for October and November") {
 
       Given("the user accesses the IOSS Returns Service with no IOSS Enrolment")
       auth.goToAuthorityWizard()
