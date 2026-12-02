@@ -18,8 +18,10 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import org.openqa.selenium.support.ui.ExpectedConditions
-import org.scalatest.matchers.should.Matchers._
+import org.scalatest.matchers.should.Matchers.*
 import uk.gov.hmrc.configuration.TestEnvironment
+
+import java.time.LocalDate
 
 object Auth extends BasePage {
 
@@ -27,6 +29,7 @@ object Auth extends BasePage {
   private val returnsUrl: String        =
     TestEnvironment.url("ioss-returns-frontend")
   private val returnsJourneyUrl: String = "/pay-vat-on-goods-sold-to-eu/import-one-stop-shop-returns-payments"
+  private val lastYear                  = LocalDate.now().minusYears(1).getYear
 
   def goToAuthorityWizard(): Unit = {
     get(authUrl)
@@ -47,7 +50,7 @@ object Auth extends BasePage {
     getCurrentUrl should startWith(authUrl)
 
     if (journey == "returnFixedEstablishment") {
-      sendKeys(By.name("redirectionUrl"), s"$returnsUrl$returnsJourneyUrl/IM9001234567/2023-M12/start-return")
+      sendKeys(By.name("redirectionUrl"), s"$returnsUrl$returnsJourneyUrl/IM9001234567/$lastYear-M12/start-return")
     } else {
       sendKeys(By.name("redirectionUrl"), s"$returnsUrl$returnsJourneyUrl")
     }

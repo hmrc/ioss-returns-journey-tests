@@ -44,7 +44,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers yes on the sold-goods page")
@@ -197,7 +197,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user adds sales for two countries")
@@ -273,7 +273,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user adds sales for two countries")
@@ -404,7 +404,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user adds sales across multiple VAT rates for Croatia")
@@ -491,7 +491,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user adds sales for Finland")
@@ -578,7 +578,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -589,9 +589,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks one year ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
 
       And("the user picks November on the correction-return-month page")
@@ -718,7 +718,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -729,9 +729,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks last year on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
 
       And("the user picks October on the correction-return-month page")
@@ -828,7 +828,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234568/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234568/$lastYear-M1/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -839,9 +839,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks two years ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234568/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$twoYearsAgo")
       dashboard.continue()
 
       And("the user picks October on the correction-return-month page")
@@ -885,9 +885,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks two years ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234568/correction-return-year/2")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$twoYearsAgo")
       dashboard.continue()
 
       And("the user picks November on the correction-return-month page")
@@ -931,15 +931,15 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
       dashboard.selectChangeOrRemoveLink("IM9001234568\\/remove-month-correction\\/2")
       dashboard.checkJourneyUrl("IM9001234568/remove-month-correction/2")
-      correction.removeCorrectionPeriod("November", "2023")
+      correction.removeCorrectionPeriod("November", twoYearsAgo.toString)
       dashboard.answerRadioButton("yes")
 
       Then("the user clicks remove on the October corrections")
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
-      correction.oneCorrectionMonth("October 2023")
+      correction.oneCorrectionMonth(s"October $twoYearsAgo")
       dashboard.selectChangeOrRemoveLink("IM9001234568\\/remove-month-correction\\/1")
       dashboard.checkJourneyUrl("IM9001234568/remove-month-correction/1")
-      correction.removeCorrectionPeriod("October", "2023")
+      correction.removeCorrectionPeriod("October", twoYearsAgo.toString)
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the correct-previous-return page")
@@ -965,7 +965,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234568/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234568/$lastYear-M1/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -976,9 +976,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks two years ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234568/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$twoYearsAgo")
       dashboard.continue()
 
       And("the user picks October on the correction-return-month page")
@@ -1022,9 +1022,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks two years ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234568/correction-return-year/2")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$twoYearsAgo")
       dashboard.continue()
 
       And("the user picks November on the correction-return-month page")
@@ -1068,19 +1068,19 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
       dashboard.selectChangeOrRemoveLink("IM9001234568\\/remove-month-correction\\/2")
       dashboard.checkJourneyUrl("IM9001234568/remove-month-correction/2")
-      correction.removeCorrectionPeriod("November", "2023")
+      correction.removeCorrectionPeriod("November", twoYearsAgo.toString)
       dashboard.answerRadioButton("yes")
 
       Then("there is only one period with corrections")
       dashboard.checkJourneyUrl("IM9001234568/vat-correction-months-add")
-      correction.oneCorrectionMonth("October 2023")
+      correction.oneCorrectionMonth(s"October $twoYearsAgo")
 
       And("the user answers yes on the vat-corrections-months-add page")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks two years ago on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234568/correction-return-year/2")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$twoYearsAgo")
       dashboard.continue()
 
       And("the user picks December on the correction-return-month page")
@@ -1272,7 +1272,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl(s"IM9001234569/vat-correction-months-add")
       dashboard.selectChangeOrRemoveLink("IM9001234569\\/remove-month-correction\\/1")
       dashboard.checkJourneyUrl("IM9001234569/remove-month-correction/1")
-      correction.removeCorrectionPeriod("October", "twoYearsAgo")
+      correction.removeCorrectionPeriod("October", twoYearsAgo.toString)
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the vat-correction-months-add page")
@@ -1297,7 +1297,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -1308,9 +1308,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks last year on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
 
       And("the user picks October on the correction-return-month page")
@@ -1365,7 +1365,7 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -1376,9 +1376,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/correct-previous-return")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks last year on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
 
       And("the user picks November on the correction-return-month page")
@@ -1406,9 +1406,9 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/vat-correction-months-add")
       dashboard.answerRadioButton("yes")
 
-      And("the user picks 2023 on the correction-return-year page")
+      And("the user picks last year on the correction-return-year page")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/2")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
 
       And("the user picks October on the correction-return-month page")
@@ -1436,12 +1436,12 @@ class ChangeRemoveSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234567/vat-correction-months")
       dashboard.selectChangeOrRemoveLink("IM9001234567\\/remove-month-correction\\/2")
       dashboard.checkJourneyUrl("IM9001234567/remove-month-correction/2")
-      correction.removeCorrectionPeriod("October", "2023")
+      correction.removeCorrectionPeriod("October", lastYear.toString)
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/vat-correction-months-add")
       dashboard.selectChangeOrRemoveLink("IM9001234567\\/remove-month-correction\\/1")
       dashboard.checkJourneyUrl("IM9001234567/remove-month-correction/1")
-      correction.removeCorrectionPeriod("November", "2023")
+      correction.removeCorrectionPeriod("November", lastYear.toString)
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the correct-previous-return page")

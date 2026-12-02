@@ -48,7 +48,7 @@ class NETPChangeDateSpec extends BaseSpec {
     }
 
     Scenario(
-      "Intermediary is redirected to their global IOS registration when they have both IOSS global and intermediary enrolments and both change dates are over 6 months old"
+      "Intermediary is redirected to their global IOSS registration when they have both IOSS global and intermediary enrolments and both change dates are over 6 months old"
     ) {
 
       Given("the intermediary accesses the IOSS Returns Service")
@@ -67,7 +67,7 @@ class NETPChangeDateSpec extends BaseSpec {
 
       Then("the user is able to progress their IOSS return")
       dashboard.clickLink("start-your-return")
-      dashboard.checkJourneyUrl("IM9003232323/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9003232323/$lastYear-M1/start-return")
       dashboard.answerRadioButton("yes")
 
       And(

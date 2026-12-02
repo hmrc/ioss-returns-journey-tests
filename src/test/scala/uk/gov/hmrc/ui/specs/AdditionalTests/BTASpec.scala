@@ -274,7 +274,7 @@ class BTASpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001112222/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001112222/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001112222/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -288,13 +288,13 @@ class BTASpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001112222/2023-M12")
+      save.checkProgressSaved(s"IM9001112222/$lastYear-M12")
 
       When("the user manually navigates to the continue-return-from-bta/2023-M12 link")
-      dashboard.goToPage("test-only/continue-return-from-bta/2023-M12")
+      dashboard.goToPage(s"test-only/continue-return-from-bta/$lastYear-M12")
 
       Then("the user is on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001112222/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001112222/$lastYear-M12/return-continue")
     }
 
     Scenario("A Welsh user accesses a saved return via BTA") {
@@ -306,7 +306,7 @@ class BTASpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001112222/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001112222/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001112222/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -320,10 +320,10 @@ class BTASpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001112222/2023-M12")
+      save.checkProgressSaved(s"IM9001112222/$lastYear-M12")
 
       When("the user manually navigates to the continue-return-from-bta/2023-M12?lang=cy link")
-      dashboard.goToPage("test-only/continue-return-from-bta/2023-M12?lang=cy")
+      dashboard.goToPage(s"test-only/continue-return-from-bta/$lastYear-M12?lang=cy")
 
       And("the user is on the Welsh transition page")
       dashboard.checkExternalServiceUrl("no-welsh-service?redirectUrl")
@@ -332,7 +332,7 @@ class BTASpec extends BaseSpec {
       dashboard.continue()
 
       Then("the user is on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001112222/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001112222/$lastYear-M12/return-continue")
     }
   }
 }

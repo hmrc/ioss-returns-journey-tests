@@ -20,6 +20,8 @@ import org.junit.Assert
 import org.openqa.selenium.By
 import uk.gov.hmrc.selenium.webdriver.Driver
 
+import java.time.LocalDate
+
 object Exclusion extends BasePage {
 
   def excludedFutureOutstandingReturnsBanner(): Unit = {
@@ -123,8 +125,9 @@ object Exclusion extends BasePage {
   }
 
   def regularHeadingStartReturn(): Unit = {
-    val htmlH1 = Driver.instance.findElement(By.tagName("h1")).getText
-    Assert.assertTrue(htmlH1.equals("Do you want to start your return for December 2023?"))
+    val lastYear = LocalDate.now().minusYears(1).getYear
+    val htmlH1   = Driver.instance.findElement(By.tagName("h1")).getText
+    Assert.assertTrue(htmlH1.equals(s"Do you want to start your return for December $lastYear?"))
   }
 
   def returnsOverThreeYearsMessage(): Unit = {

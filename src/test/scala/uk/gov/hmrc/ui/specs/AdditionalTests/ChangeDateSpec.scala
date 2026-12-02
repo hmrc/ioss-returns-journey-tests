@@ -37,7 +37,7 @@ class ChangeDateSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       And("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9003232323/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9003232323/$lastYear-M1/start-return")
       dashboard.answerRadioButton("yes")
 
       Then("the user is on the review-registration page")
@@ -61,7 +61,7 @@ class ChangeDateSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       And("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9003232323/2024-M1/start-return")
+      dashboard.checkJourneyUrl(s"IM9003232323/$lastYear-M1/start-return")
       dashboard.answerRadioButton("yes")
 
       Then("the user is on the review-registration page")

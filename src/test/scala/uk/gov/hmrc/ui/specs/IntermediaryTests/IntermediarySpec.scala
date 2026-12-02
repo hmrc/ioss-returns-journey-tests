@@ -963,7 +963,7 @@ class IntermediarySpec extends BaseSpec {
 
       Then("the user is able to progress their IOSS return")
       dashboard.clickLink("start-your-return")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/sold-goods")
       dashboard.answerRadioButton("yes")

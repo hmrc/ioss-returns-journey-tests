@@ -37,7 +37,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -55,7 +55,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -77,7 +77,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -91,7 +91,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -102,7 +102,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234566/correct-previous-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
       dashboard.checkJourneyUrl("IM9001234566/correction-return-month/1")
       dashboard.clickLink("value_October")
@@ -113,7 +113,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -127,7 +127,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -141,7 +141,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -157,7 +157,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -175,7 +175,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -195,7 +195,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -217,7 +217,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the return to your account link")
       dashboard.clickLink("backToYourAccount")
@@ -226,7 +226,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Continue my return' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-continue")
       dashboard.clickLink("value_0")
       dashboard.continue()
 
@@ -241,7 +241,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the return to your account link")
       dashboard.clickLink("backToYourAccount")
@@ -250,7 +250,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Continue my return' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-continue")
       dashboard.clickLink("value_0")
       dashboard.continue()
 
@@ -258,7 +258,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234566/correct-previous-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
       dashboard.checkJourneyUrl("IM9001234566/correction-return-month/1")
       dashboard.clickLink("value_October")
@@ -293,7 +293,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -305,7 +305,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the continue to complete your return link")
       dashboard.clickLink("continueToYourReturn")
@@ -329,7 +329,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the sign out and come back later link")
       dashboard.clickLink("signOut")
@@ -343,7 +343,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Continue my return' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-continue")
       dashboard.clickLink("value_0")
       dashboard.continue()
 
@@ -369,7 +369,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the sign out and come back later link")
       dashboard.clickLink("signOut")
@@ -383,7 +383,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Continue my return' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-continue")
       dashboard.clickLink("value_0")
       dashboard.continue()
 
@@ -402,7 +402,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers questions on their return")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -425,7 +425,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9001234566/correct-previous-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234566/correction-return-year/1")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
       dashboard.checkJourneyUrl("IM9001234566/correction-return-month/1")
 
@@ -433,7 +433,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("saveProgress")
 
       Then("the user is on the progress-saved page")
-      save.checkProgressSaved("IM9001234566/2023-M12")
+      save.checkProgressSaved(s"IM9001234566/$lastYear-M12")
 
       When("the user clicks on the sign out and come back later link")
       dashboard.clickLink("signOut")
@@ -447,12 +447,12 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Delete my return and start again' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-continue")
       dashboard.clickLink("value_1")
       dashboard.continue()
 
       And("the user answers yes on the return-delete-confirm page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/return-delete-confirm")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/return-delete-confirm")
       dashboard.answerRadioButton("yes")
 
       And("the user is redirected to their account")
@@ -462,7 +462,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9001234566/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234566/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -488,7 +488,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user completes a nil return")
-      dashboard.checkJourneyUrl("IM9007777778/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9007777778/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9007777778/sold-goods")
       dashboard.answerRadioButton("no")
@@ -510,7 +510,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.clickLink("continue-your-return")
 
       And("the user answers 'Continue my return' on the return-continue page")
-      dashboard.checkJourneyUrl("IM9007777778/2023-M12/return-continue")
+      dashboard.checkJourneyUrl(s"IM9007777778/$lastYear-M12/return-continue")
       dashboard.clickLink("value_0")
       dashboard.continue()
 
@@ -526,7 +526,7 @@ class SaveForLaterSpec extends BaseSpec {
       dashboard.checkJourneyUrl("your-account")
 
       When("the user navigates to the continue-return page")
-      dashboard.goToPage("IM9001234567/2023-M12/return-continue")
+      dashboard.goToPage(s"IM9001234567/$lastYear-M12/return-continue")
 
       Then("the user is on the no-saved-returns page")
       dashboard.checkJourneyUrl("no-saved-returns")

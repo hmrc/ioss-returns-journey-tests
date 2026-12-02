@@ -27,7 +27,7 @@ class PastReturnSpec extends BaseSpec {
 
   Feature("Past Returns journeys") {
 
-    Scenario("A user can view previously submitted returns for October and November 2023") {
+    Scenario("A user can view previously submitted returns for October and November") {
 
       Given("the user accesses the IOSS Returns Service with no IOSS Enrolment")
       auth.goToAuthorityWizard()
@@ -43,14 +43,14 @@ class PastReturnSpec extends BaseSpec {
       And("the user clicks the Show all sections accordion")
       pastReturn.showAllAccordion()
 
-      When("the user clicks on the November 2023 link")
-      pastReturn.selectPastReturnLink("past-returns\\/2023-M11")
+      When("the user clicks on the November link")
+      pastReturn.selectPastReturnLink(s"past-returns\\/$lastYear-M11")
 
       Then("the user is shown the correct previously submitted return")
-      dashboard.checkJourneyUrl("IM9001234567/past-returns/2023-M11")
+      dashboard.checkJourneyUrl(s"IM9001234567/past-returns/$lastYear-M11")
 
-      And("the return for November 2023 is displayed to the user")
-      pastReturn.returnForMonth("November 2023")
+      And("the return for November is displayed to the user")
+      pastReturn.returnForMonth(s"November $lastYear")
 
       And("the correction sections are displayed on the previous return with sales to EU and corrections")
       pastReturn.returnWithEUSalesAndCorrections()
@@ -73,14 +73,14 @@ class PastReturnSpec extends BaseSpec {
       And("the user clicks the Show all sections accordion")
       pastReturn.showAllAccordion()
 
-      When("the user clicks on the October 2023 link")
-      pastReturn.selectPastReturnLink("past-returns\\/2023-M10")
+      When("the user clicks on the October link")
+      pastReturn.selectPastReturnLink(s"past-returns\\/$lastYear-M10")
 
       Then("the user is shown the correct previously submitted return")
-      dashboard.checkJourneyUrl("IM9001234567/past-returns/2023-M10")
+      dashboard.checkJourneyUrl(s"IM9001234567/past-returns/$lastYear-M10")
 
-      And("the return for October 2023 is displayed to the user")
-      pastReturn.returnForMonth("October 2023")
+      And("the return for October is displayed to the user")
+      pastReturn.returnForMonth(s"October $lastYear")
 
       And("the correction sections are displayed on the previous return with no corrections")
       pastReturn.returnWithNoCorrections()
@@ -97,8 +97,8 @@ class PastReturnSpec extends BaseSpec {
       And("the user clicks the Show all sections accordion")
       pastReturn.showAllAccordion()
 
-      When("the user clicks the Pay now link for October 2023")
-      pastReturn.selectPastReturnLink("make-payment\\/2023-M10")
+      When("the user clicks the Pay now link for October")
+      pastReturn.selectPastReturnLink(s"make-payment\\/$lastYear-M10")
 
       Then("the user has been redirected to the payments service")
       dashboard.checkExternalServiceUrl("payments")
@@ -246,11 +246,11 @@ class PastReturnSpec extends BaseSpec {
       auth.loginUsingAuthorityWizard("100000001", "IM9001234567", "Organisation", "hasIOSSEnrolment", "dashboard")
       dashboard.checkJourneyUrl("your-account")
 
-      When("the user manually navigates to the start page for their November 2023 return")
-      dashboard.goToPage("IM9001234567/2023-M11/start-return")
+      When("the user manually navigates to the start page for their November return")
+      dashboard.goToPage(s"IM9001234567/$lastYear-M11/start-return")
 
       Then("the user is shown the previously submitted return")
-      dashboard.checkJourneyUrl("IM9001234567/past-returns/2023-M11")
+      dashboard.checkJourneyUrl(s"IM9001234567/past-returns/$lastYear-M11")
     }
 
     Scenario("A user is not able view a submitted return for a month over 6 years ago") {

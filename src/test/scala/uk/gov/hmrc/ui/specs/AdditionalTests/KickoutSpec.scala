@@ -23,9 +23,8 @@ import java.time.LocalDate
 
 class KickoutSpec extends BaseSpec {
 
-  private val dashboard  = Dashboard
-  private val auth       = Auth
-  private val fileUpload = FileUpload
+  private val dashboard = Dashboard
+  private val auth      = Auth
 
   private val currentReturnMonth  = LocalDate.now().getMonthValue
   private val currentReturnYear   = LocalDate.now().getYear
@@ -58,7 +57,7 @@ class KickoutSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       And("the user answers no on the start page")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("no")
 
       Then("the user is on the no-other-months-available page")
@@ -82,7 +81,7 @@ class KickoutSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9007777777/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9007777777/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -112,7 +111,7 @@ class KickoutSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user answers yes on the start page")
-      dashboard.checkJourneyUrl("IM9007777778/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9007777778/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
 
       And("the user answers no on the sold-goods page")
@@ -152,8 +151,8 @@ class KickoutSpec extends BaseSpec {
       auth.loginUsingAuthorityWizard("100000001", "IM9001234567", "Organisation", "hasIOSSEnrolment", "dashboard")
       dashboard.checkJourneyUrl("your-account")
 
-      When("the user manually navigates to a return for January 2024")
-      dashboard.goToPage("IM9001234567/2024-M1/start-return")
+      When("the user manually navigates to a return for January")
+      dashboard.goToPage(s"IM9001234567/$currentReturnYear-M1/start-return")
 
       Then("the is on the cannot-start-return page")
       dashboard.checkJourneyUrl("cannot-start-return")

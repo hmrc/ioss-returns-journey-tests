@@ -274,7 +274,7 @@ class ReturnSpec extends BaseSpec {
       dashboard.goToPage("IM9001234567/start-return")
 
       Then("the is on the start page of their return")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
     }
 
     Scenario("An assistant user can access the returns service") {
