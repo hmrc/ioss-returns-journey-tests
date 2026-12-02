@@ -23,6 +23,8 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.data.SavedReturns
 import utils.MongoConnection
 
+import java.time.LocalDate
+
 trait BaseSpec
     extends AnyFeatureSpec
     with GivenWhenThen
@@ -30,6 +32,8 @@ trait BaseSpec
     with BeforeAndAfterEach
     with Browser
     with ScreenshotOnFailure {
+
+  val lastYear = LocalDate.now().minusYears(1).getYear
 
   override def beforeEach(): Unit = {
     startBrowser()
