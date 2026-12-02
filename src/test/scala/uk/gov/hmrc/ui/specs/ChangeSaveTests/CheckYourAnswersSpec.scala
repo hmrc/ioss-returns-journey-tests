@@ -43,7 +43,7 @@ class CheckYourAnswersSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user adds sales for one country")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/sold-goods")
       dashboard.answerRadioButton("yes")
@@ -91,7 +91,7 @@ class CheckYourAnswersSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user completes a nil return")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/sold-goods")
       dashboard.answerRadioButton("no")
@@ -181,7 +181,7 @@ class CheckYourAnswersSpec extends BaseSpec {
 
       And("the user adds a correction to Bulgaria")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/1?waypoints=IM9001234567-check-your-answers")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
       dashboard.checkJourneyUrl("IM9001234567/correction-return-month/1?waypoints=IM9001234567-check-your-answers")
       dashboard.clickLink("value_October")
@@ -207,7 +207,7 @@ class CheckYourAnswersSpec extends BaseSpec {
       )
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/correction-return-year/2?waypoints=IM9001234567-check-your-answers")
-      dashboard.clickLink("value_2023")
+      dashboard.clickLink(s"value_$lastYear")
       dashboard.continue()
       dashboard.checkJourneyUrl("IM9001234567/correction-return-month/2?waypoints=IM9001234567-check-your-answers")
       dashboard.clickLink("value_November")
@@ -246,7 +246,7 @@ class CheckYourAnswersSpec extends BaseSpec {
       dashboard.clickLink("start-your-return")
 
       Then("the user adds sales for one country")
-      dashboard.checkJourneyUrl("IM9001234567/2023-M12/start-return")
+      dashboard.checkJourneyUrl(s"IM9001234567/$lastYear-M12/start-return")
       dashboard.answerRadioButton("yes")
       dashboard.checkJourneyUrl("IM9001234567/sold-goods")
       dashboard.answerRadioButton("yes")

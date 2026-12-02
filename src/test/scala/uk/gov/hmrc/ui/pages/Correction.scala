@@ -85,18 +85,10 @@ object Correction extends BasePage {
   }
 
   def removeCorrectionPeriod(month: String, year: String): Unit = {
-    val yearString = if (year == "twoYearsAgo") {
-      LocalDate.now().minusYears(2).getYear
-    } else if (year == "2023") {
-      LocalDate.now().withYear(2023).getYear
-    } else {
-      LocalDate.now().minusYears(1).getYear
-    }
-
     val heading = Driver.instance.findElement(By.tagName("h1")).getText
     Assert.assertTrue(
       heading.equals(
-        s"Are you sure you want to remove this correction for $month $yearString?"
+        s"Are you sure you want to remove this correction for $month $year?"
       )
     )
   }
