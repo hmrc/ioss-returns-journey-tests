@@ -149,6 +149,7 @@ class ReturnSpec extends BaseSpec {
       dashboard.checkJourneyUrl("IM9009999888/check-your-answers")
       dashboard.submit()
       dashboard.checkJourneyUrl("IM9009999888/return-successfully-submitted")
+      dashboard.checkReturnReference()
     }
 
     Scenario("A user adds sales with all possible VAT rates for a country via VAT rates CYA page") {
