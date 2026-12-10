@@ -228,4 +228,9 @@ object Dashboard extends BasePage {
 
   def cssLink(link: String): Unit =
     click(By.cssSelector(s"a[href*=$link]"))
+
+  def checkReturnReference(): Unit = {
+    val htmlBody = Driver.instance.findElement(By.tagName("body")).getText
+    Assert.assertTrue(htmlBody.contains("Your return reference is XI/IM9009999888/M12.2023"))
+  }
 }

@@ -41,21 +41,21 @@ object Intermediary extends BasePage {
         Assert.assertTrue(
           htmlBody.contains(
             "Return submitted for First Client\n" +
-              "Your return reference is XI/IM9001144771/M03.2025"
+              "This return reference is XI/IM9001144771/M03.2025"
           )
         )
       case "IM9001144773" =>
         Assert.assertTrue(
           htmlBody.contains(
             "Return submitted for Third Client\n" +
-              "Your return reference is XI/IM9001144773/M01.2025"
+              "This return reference is XI/IM9001144773/M01.2025"
           )
         )
       case "IM9001144777" =>
         Assert.assertTrue(
           htmlBody.contains(
             "Return submitted for Seventh Client\n" +
-              "Your return reference is XI/IM9001144777/M03.2025"
+              "This return reference is XI/IM9001144777/M03.2025"
           )
         )
       case _              =>
